@@ -1,0 +1,48 @@
+{
+  "version": "0.1",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": "#FFFFFF"
+  },
+  "assets": {
+    "base_dir": "assets"
+  },
+  "output": {
+    "path": "output/figure.png"
+  },
+  "layers": [
+    {
+      "id": "default",
+      "order": 0,
+      "elements": [
+        {
+          "type": "text",
+          "id": "text_1",
+          "x": 600,
+          "y": 100,
+          "text": "test\ntest test",
+          "font": {
+            "size": 32,
+            "color": "#000000",
+            "bold": false,
+            "align": "center"
+          },
+          "z": 0,
+          "rotation": 0.0,
+          "alpha": 255
+        },
+        {
+          "type": "image",
+          "id": "image_2",
+          "path": "sample1.png",
+          "x": 100,
+          "y": 100,
+          "scale": 1.0,
+          "alpha": 255,
+          "rotation": 0
+        }
+      ]
+    }
+  ]
+}
