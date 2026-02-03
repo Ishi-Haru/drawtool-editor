@@ -3,6 +3,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 from typing import Optional
+import traceback
 
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
@@ -200,6 +201,17 @@ class DrawToolEditorApp:
 		var = tk.StringVar()
 		entry = ttk.Entry(frame, textvariable=var, state=state)
 		entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
+		# Bind Return key to apply depending on the field and clear focus
+		if "canvas" in key:
+			entry.bind(
+				"<Return>",
+				lambda e: (self._apply_canvas(), self.root.focus_set()),
+			)
+		else:
+			entry.bind(
+				"<Return>",
+				lambda e: (self._apply_element(), self.root.focus_set()),
+			)
 		self.props[key] = var
 
 	def _add_prop_choice(
@@ -222,6 +234,11 @@ class DrawToolEditorApp:
 			state=state,
 		)
 		combo.pack(side=tk.LEFT, fill=tk.X, expand=True)
+		# Bind Return key to apply element and clear focus
+		combo.bind(
+			"<Return>",
+			lambda e: (self._apply_element(), self.root.focus_set()),
+		)
 		self.props[key] = var
 
 	def _layer_elements(self) -> list[ElementCfg]:
@@ -283,6 +300,7 @@ class DrawToolEditorApp:
 		try:
 			self.project.load_config(Path(path))
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Open failed", str(exc))
 			return
 
@@ -325,6 +343,7 @@ class DrawToolEditorApp:
 			self.project.save_config(path)
 			messagebox.showinfo("Saved", f"Saved to {path}")
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Save failed", str(exc))
 
 	def _export_png(self) -> None:
@@ -339,6 +358,7 @@ class DrawToolEditorApp:
 			self._render_with_drawtool(Path(output))
 			messagebox.showinfo("Exported", f"Exported to {output}")
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Export failed", str(exc))
 
 	def _add_layer(self) -> None:
@@ -396,6 +416,7 @@ class DrawToolEditorApp:
 			if src.resolve() != dest.resolve():
 				shutil.copy2(src, dest)
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Copy failed", str(exc))
 			return
 
@@ -645,12 +666,14 @@ class DrawToolEditorApp:
 		try:
 			output = self._render_with_drawtool(None)
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Render failed", str(exc))
 			return
 
 		try:
 			image = Image.open(output)
 		except Exception as exc:
+			traceback.print_exc()
 			messagebox.showerror("Preview failed", str(exc))
 			return
 
